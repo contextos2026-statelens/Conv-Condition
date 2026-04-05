@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Conv-Condition Monitor</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA Settings -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div id="app" class="dashboard-container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1>Conv-Condition</h1>
+                <div id="status-dot" class="dot disconnected"></div>
+            </div>
+            <button id="settings-btn" class="icon-btn">⚙️</button>
+        </header>
+
+        <!-- Main Status Display -->
+        <main>
+            <div id="main-status-card" class="status-card calm-mode">
+                <p id="condition-label" class="condition-label">Initializing...</p>
+                <div class="vibe-indicator">
+                    <div id="vibe-pulse" class="pulse"></div>
+                </div>
+                <p id="condition-desc" class="condition-desc">Waiting for sensor data...</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="glass-box stat-item">
+                    <span class="label">Heart Rate (Stress)</span>
+                    <span id="heart-val" class="value">--</span>
+                    <div class="gauge-bar"><div id="heart-bar" class="gauge-fill" style="width: 0%"></div></div>
+                </div>
+                <div class="glass-box stat-item">
+                    <span class="label">Gaze / Motion</span>
+                    <span id="gaze-val" class="value">--</span>
+                    <div class="gauge-bar"><div id="gaze-bar" class="gauge-fill blue" style="width: 0%"></div></div>
+                </div>
+                <div class="glass-box stat-item">
+                    <span class="label">Head Stability</span>
+                    <span id="head-val" class="value">--</span>
+                    <div class="gauge-bar"><div id="head-bar" class="gauge-fill orange" style="width: 0%"></div></div>
+                </div>
+            </div>
+
+            <!-- Session Summary (Initially Hidden) -->
+            <div id="summary-panel" class="glass-box summary hidden">
+                <h3>Session Summary</h3>
+                <div class="summary-score">
+                    <span id="session-score" class="score">0</span>
+                    <span class="score-label">Stable Score</span>
+                </div>
+                <p id="summary-advice">Stay calm and maintain focus.</p>
+            </div>
+        </main>
+
+        <!-- Footer / Controls -->
+        <footer>
+            <button id="start-btn" class="primary-btn">Start Session</button>
+            <button id="demo-btn" class="secondary-btn">Demo Mode</button>
+        </footer>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content glass-box">
+                <h2>Settings</h2>
+                <div class="input-group">
+                    <label>JINS MEME IP</label>
+                    <input type="text" id="meme-ip" placeholder="192.168.x.x" value="">
+                </div>
+                <div class="input-group">
+                    <label>Server Port (Gaze)</label>
+                    <input type="number" id="meme-port" placeholder="8080" value="8080">
+                </div>
+                <div class="modal-actions">
+                    <button id="save-settings" class="primary-btn">Save & Connect</button>
+                    <button id="close-modal" class="secondary-btn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
